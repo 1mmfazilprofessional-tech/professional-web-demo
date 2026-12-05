@@ -5,7 +5,7 @@ const OLLAMA_URL = process.env.OLLAMA_URL || 'http://127.0.0.1:11434/api/generat
 const OLLAMA_TAGS_URL = OLLAMA_URL.replace(/\/api\/generate\/?$/, '/api/tags')
 
 const MAX_BODY_BYTES = 256_000
-const REQUEST_TIMEOUT_MS = 660_000
+const REQUEST_TIMEOUT_MS = 720_000
 const HEALTH_TIMEOUT_MS = 3_000
 const ALLOWED_MODEL = 'llama3.1:8b'
 
@@ -142,7 +142,7 @@ const server = http.createServer(async (req, res) => {
           keep_alive: '30m',
           options: {
             temperature: 0.35,
-            num_ctx: 4096,
+            num_ctx: 2048,
             num_predict: 2200,
           },
         }),
